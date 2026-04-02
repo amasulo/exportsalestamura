@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamura Brasil — Plano de Expansão EUA 2026–2029</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ═══ THEME SYSTEM ═══ */
+:root,[data-theme="dark"]{
+  --bg:#0a1628;--bg-mid:#121f36;--bg-light:#1a2d4a;
+  --gold:#d4a853;--gold-light:#f0d48a;--gold-dim:rgba(212,168,83,0.15);
+  --teal:#2ec4b6;--coral:#e07a5f;
+  --text:#f0ece2;--text-dim:rgba(240,236,226,0.6);
+  --border:rgba(212,168,83,0.12);--border-hover:rgba(212,168,83,0.35);
+  --grid-line:rgba(240,236,226,0.05);
+  --red:#e74c3c;--green:#27ae60;
+  --card-hover:rgba(212,168,83,0.04);--highlight:rgba(212,168,83,0.08);
+  --insight-bg:rgba(46,196,182,0.08);--insight-border:rgba(46,196,182,0.2);
+  --warn-bg:rgba(224,122,95,0.08);--warn-border:rgba(224,122,95,0.2);
+  --toggle-bg:rgba(240,236,226,0.08);--toggle-icon:'🌙';
+  --radius:12px;
+}
+[data-theme="light"]{
+  --bg:#f5f2eb;--bg-mid:#ffffff;--bg-light:#eae6dd;
+  --gold:#a07830;--gold-light:#c9a04e;--gold-dim:rgba(160,120,48,0.1);
+  --teal:#1a9e92;--coral:#c4593f;
+  --text:#1a1a1a;--text-dim:rgba(26,26,26,0.55);
+  --border:rgba(0,0,0,0.1);--border-hover:rgba(160,120,48,0.35);
+  --grid-line:rgba(0,0,0,0.06);
+  --red:#c0392b;--green:#1e8449;
+  --card-hover:rgba(0,0,0,0.02);--highlight:rgba(160,120,48,0.06);
+  --insight-bg:rgba(26,158,146,0.06);--insight-border:rgba(26,158,146,0.2);
+  --warn-bg:rgba(196,89,63,0.06);--warn-border:rgba(196,89,63,0.2);
+  --toggle-bg:rgba(0,0,0,0.06);--toggle-icon:'☀️';
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .35s,color .35s}
+
+/* ═══ THEME TOGGLE ═══ */
+.theme-toggle{position:fixed;top:16px;right:20px;z-index:999;display:flex;align-items:center;gap:8px;background:var(--bg-mid);border:1px solid var(--border);border-radius:40px;padding:6px 14px;cursor:pointer;transition:all .3s;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+.theme-toggle:hover{border-color:var(--border-hover);transform:scale(1.05)}
+.theme-toggle .icon{font-size:16px;transition:transform .3s}
+.theme-toggle .label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim)}
+[data-theme="light"] .theme-toggle .icon{transform:rotate(180deg)}
+
+.hero{position:relative;padding:44px 32px 32px;background:linear-gradient(135deg,var(--bg) 0%,var(--bg-mid) 50%,var(--bg-light) 100%);border-bottom:1px solid var(--border);overflow:hidden;transition:background .35s}
+.hero::before{content:'';position:absolute;top:-120px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(212,168,83,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);background:var(--gold-dim);padding:6px 14px;border-radius:4px;margin-bottom:14px}
+.hero h1{font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.15;max-width:720px}
+.hero h1 span{color:var(--gold)}
+.hero p.sub{margin-top:10px;font-size:14px;color:var(--text-dim);max-width:640px;line-height:1.6}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+.section-title{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.section-heading{font-size:22px;font-weight:700;margin-bottom:22px}
+.tabs{display:flex;gap:4px;margin-bottom:28px;flex-wrap:wrap}
+.tab{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:10px 18px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text-dim);cursor:pointer;transition:all .2s}
+.tab:hover{border-color:var(--border-hover);color:var(--text)}
+.tab.active{background:var(--gold-dim);border-color:var(--gold);color:var(--gold)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.control-card{background:var(--bg-mid);border:1px solid var(--border);border-radius:var(--radius);padding:14px;transition:all .3s}
+.control-card:hover{border-color:var(--border-hover)}
+.control-card label{display:block;font-size:10px;font-family:'Space Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.control-card input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--text);font-family:'Space Mono',monospace;font-size:13px;outline:none;transition:all .3s}
+.control-card input:focus{border-color:var(--gold)}
+.control-card .unit{font-size:10px;color:var(--text-dim);margin-top:3px}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:24px 0}
+.kpi-card{background:var(--bg-mid);border:1px solid var(--border);border-radius:var(--radius);padding:18px;position:relative;overflow:hidden;transition:all .3s}
+.kpi-card::after{content:'';position:absolute;top:0;left:0;width:4px;height:100%}
+.kpi-card.gold::after{background:var(--gold)}.kpi-card.teal::after{background:var(--teal)}.kpi-card.coral::after{background:var(--coral)}.kpi-card.red::after{background:var(--red)}
+.kpi-label{font-size:10px;font-family:'Space Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px}
+.kpi-value{font-size:24px;font-weight:700;font-family:'Space Mono',monospace}
+.kpi-card.gold .kpi-value{color:var(--gold)}.kpi-card.teal .kpi-value{color:var(--teal)}.kpi-card.coral .kpi-value{color:var(--coral)}.kpi-card.red .kpi-value{color:var(--red)}
+.kpi-delta{font-size:11px;margin-top:3px;font-family:'Space Mono',monospace}
+.kpi-delta.up{color:var(--green)}.kpi-delta.down{color:var(--red)}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:800px){.charts-grid{grid-template-columns:1fr}}
+.chart-card{background:var(--bg-mid);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all .3s}
+.chart-card h3{font-size:14px;font-weight:700;margin-bottom:3px}
+.chart-card .chart-sub{font-size:11px;color:var(--text-dim);margin-bottom:14px}
+.chart-card canvas{max-height:280px}
+.chart-card.full{grid-column:1/-1}
+.table-wrap{overflow-x:auto;background:var(--bg-mid);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:24px;transition:all .3s}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);padding:11px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--grid-line);font-family:'Space Mono',monospace;font-size:12px}
+tbody tr:hover{background:var(--card-hover)}
+.highlight-row{background:var(--highlight)}
+td.num{text-align:right}
+.exec-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:32px}
+@media(max-width:800px){.exec-grid{grid-template-columns:1fr}}
+.exec-card{background:var(--bg-mid);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all .3s}
+.exec-card h3{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:10px}
+.exec-card p,.exec-card li{font-size:12px;line-height:1.7;color:var(--text-dim)}
+.exec-card ul{list-style:none;padding:0}
+.exec-card ul li{padding-left:16px;position:relative;margin-bottom:5px}
+.exec-card ul li::before{content:'→';position:absolute;left:0;color:var(--gold)}
+.insight-box{background:var(--insight-bg);border:1px solid var(--insight-border);border-radius:var(--radius);padding:18px;margin:18px 0;transition:all .3s}
+.insight-box h4{color:var(--teal);font-size:13px;margin-bottom:8px;font-family:'Space Mono',monospace}
+.insight-box p{font-size:12px;line-height:1.7;color:var(--text-dim)}
+.insight-box.warn{background:var(--warn-bg);border:1px solid var(--warn-border)}
+.insight-box.warn h4{color:var(--coral)}
+.insight-box.critical{background:rgba(231,76,60,0.08);border:1px solid rgba(231,76,60,0.25)}
+.insight-box.critical h4{color:var(--red)}
+.pricing-highlight{color:var(--gold);font-weight:700}
+.btn-reset{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(212,168,83,0.3);border-radius:6px;padding:8px 18px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:14px}
+.btn-reset:hover{background:var(--gold);color:var(--bg)}
+.footer{text-align:center;padding:28px;font-size:10px;color:var(--text-dim);font-family:'Space Mono',monospace;letter-spacing:1px;border-top:1px solid var(--border);transition:all .3s}
+.section-pad{padding:32px 0}.mb-20{margin-bottom:20px}
+
+/* ═══ SPECIALIST BADGES ═══ */
+.specialist-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:4px;margin-bottom:8px}
+.specialist-badge.product{background:rgba(212,168,83,0.12);color:var(--gold);border:1px solid rgba(212,168,83,0.25)}
+.specialist-badge.ux{background:rgba(46,196,182,0.12);color:var(--teal);border:1px solid rgba(46,196,182,0.25)}
+.verdict{font-size:13px;font-weight:700;padding:10px 16px;border-radius:8px;margin:12px 0;display:inline-block}
+.verdict.ok{background:rgba(39,174,96,0.12);color:var(--green);border:1px solid rgba(39,174,96,0.25)}
+.verdict.warn{background:rgba(224,122,95,0.12);color:var(--coral);border:1px solid rgba(224,122,95,0.25)}
+.verdict.critical{background:rgba(231,76,60,0.12);color:var(--red);border:1px solid rgba(231,76,60,0.25)}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:800px){.check-grid{grid-template-columns:1fr}}
+.check-item{background:var(--bg);border-radius:8px;padding:14px;border-left:3px solid var(--gold)}
+.check-item.fail{border-left-color:var(--red)}
+.check-item.pass{border-left-color:var(--green)}
+.check-item h5{font-size:11px;font-family:'Space Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.check-item.fail h5{color:var(--red)}.check-item.pass h5{color:var(--green)}
+.check-item p{font-size:11px;line-height:1.6;color:var(--text-dim)}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- ═══ THEME TOGGLE ═══ -->
+<div class="theme-toggle" onclick="toggleTheme()" title="Alternar tema claro/escuro">
+  <span class="icon" id="themeIcon">🌙</span>
+  <span class="label" id="themeLabel">Escuro</span>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge">Plano Executivo de Vendas · EUA 2026–2029</div>
+    <h1>Tamura Brasil <span>Expansão EUA</span> Projeções Financeiras</h1>
+    <p class="sub">Dashboard interativo com histórico GSP, matriz de preços por kVA, projeções ajustáveis, análise de especialista e resumo estratégico — Multipulsos (Residry CRT & VPI).</p>
+  </div>
+</header>
+
+<div class="container" style="padding-top:28px">
+  <div class="tabs">
+    <button class="tab active" data-tab="history">📊 Histórico</button>
+    <button class="tab" data-tab="pricing">💰 Preços kVA</button>
+    <button class="tab" data-tab="projections">📈 Projeções</button>
+    <button class="tab" data-tab="specialist">🔍 Análise Especialista</button>
+    <button class="tab" data-tab="strategy">🎯 Estratégia</button>
+  </div>
+</div>
+
+<!-- ════════ ABA 1: HISTÓRICO ════════ -->
+<div class="tab-panel active" id="panel-history">
+<div class="container section-pad">
+  <div class="section-title">Dados Reais de Vendas · Canal GSP</div>
+  <div class="section-heading">Desempenho Histórico & Análise de Crescimento</div>
+  <div class="kpi-strip">
+    <div class="kpi-card gold"><div class="kpi-label">Receita Total</div><div class="kpi-value">R$15,0M</div><div class="kpi-delta">304 un · todos POs</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Crescimento 24→25</div><div class="kpi-value">+684%</div><div class="kpi-delta up">R$919K → R$7,2M</div></div>
+    <div class="kpi-card coral"><div class="kpi-label">2026 Parcial</div><div class="kpi-value">R$6,9M</div><div class="kpi-delta up">106 un · Jan+Mar</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">Tendência Ticket</div><div class="kpi-value">+176%</div><div class="kpi-delta up">R$24K → R$66,9K</div></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>PO</th><th>Entrega</th><th>Produto</th><th>Qtd</th><th>Preço Unit.</th><th>Total (R$)</th><th>Cliente</th></tr></thead>
+      <tbody>
+        <tr><td>2024</td><td>2024</td><td>MT, VPI</td><td class="num">38</td><td class="num">R$24.189</td><td class="num">R$919.203</td><td>GSP</td></tr>
+        <tr><td>2025</td><td>2025</td><td>MT, VPI</td><td class="num">127</td><td class="num">R$39.530</td><td class="num">R$5.020.414</td><td>GSP</td></tr>
+        <tr><td>2025</td><td>2025</td><td>MT, Residry</td><td class="num">2</td><td class="num">R$323.640</td><td class="num">R$647.279</td><td>GSP</td></tr>
+        <tr><td>2025</td><td>2025</td><td>MT, VPI</td><td class="num">31</td><td class="num">R$49.456</td><td class="num">R$1.533.133</td><td>GSP</td></tr>
+        <tr style="background:var(--insight-bg)"><td>2026 Jan</td><td>2026 Fev~</td><td>MT, VPI 250kVA</td><td class="num">96</td><td class="num">R$66.906</td><td class="num">R$6.422.976</td><td>GSP</td></tr>
+        <tr style="background:var(--insight-bg)"><td>2026 Mar</td><td>2026 Abr~</td><td>MT, VPI 200kVA</td><td class="num">10</td><td class="num">R$47.723</td><td class="num">R$477.230</td><td>GSP</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="charts-grid mb-20">
+    <div class="chart-card full"><h3>Receita por Ano (R$)</h3><div class="chart-sub">POs GSP agregados</div><canvas id="chartHistory"></canvas></div>
+    <div class="chart-card"><h3>Volume (Unidades)</h3><div class="chart-sub">Expedidas por ano</div><canvas id="chartVolume"></canvas></div>
+    <div class="chart-card"><h3>Evolução do Ticket Médio</h3><div class="chart-sub">Preço ponderado (R$)</div><canvas id="chartTicket"></canvas></div>
+  </div>
+  <div class="insight-box">
+    <h4>📊 Análise de Crescimento</h4>
+    <p><strong>Explosão de volume:</strong> 38 un (2024) → 160 un (2025) = +321%. 2026 já em 106 un com apenas 2 POs.<br><br>
+    <strong>Aceleração do ticket:</strong> R$24.189 → R$39.530–R$49.456 → R$66.906 (VPI 250kVA). ~63% ao ano.<br><br>
+    <strong>Projeção anualizada 2026:</strong> R$6,9M no Q1 → ~R$27,6M anualizado — muito acima da meta de USD 3,16M.</p>
+  </div>
+</div>
+</div>
+
+<!-- ════════ ABA 2: PREÇOS ════════ -->
+<div class="tab-panel" id="panel-pricing">
+<div class="container section-pad">
+  <div class="section-title">Matriz de Preços Exportação · XLSM</div>
+  <div class="section-heading">VPI & Residry — Preço por kVA (USD)</div>
+  <div class="kpi-strip">
+    <div class="kpi-card gold"><div class="kpi-label">Câmbio</div><div class="kpi-value">R$5,10</div><div class="kpi-delta">por USD · Mar 2026</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">VPI 250kVA</div><div class="kpi-value">$12.390</div><div class="kpi-delta">Margem 5,9%</div></div>
+    <div class="kpi-card coral"><div class="kpi-label">Residry 250kVA</div><div class="kpi-value">$12.390</div><div class="kpi-delta">Margem 24,1%</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">VPI 1000kVA</div><div class="kpi-value">$36.464</div><div class="kpi-delta">Margem 11,0%</div></div>
+  </div>
+  <div class="table-wrap mb-20">
+    <table>
+      <thead><tr><th>kVA</th><th>VPI (R$)</th><th>MP VPI</th><th>MO VPI</th><th>Margem</th><th>VPI (USD)</th><th>Residry (R$)</th><th>MP Dry</th><th>MO Dry</th><th>Margem</th><th>Dry (USD)</th><th>Δ Custo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>200</strong></td><td class="num">R$47.100</td><td class="num">R$31.500</td><td class="num">R$7.136</td><td class="num">10,6%</td><td class="num pricing-highlight">$9.235</td><td class="num">R$47.100</td><td class="num">R$26.620</td><td class="num">R$6.488</td><td class="num">12,1%</td><td class="num pricing-highlight">$9.235</td><td class="num" style="color:var(--teal)">+14,3%</td></tr>
+        <tr class="highlight-row"><td><strong>250</strong></td><td class="num">R$63.189</td><td class="num">R$41.800</td><td class="num">R$7.136</td><td class="num" style="color:var(--coral)">5,9%</td><td class="num pricing-highlight">$12.390</td><td class="num">R$63.189</td><td class="num">R$30.999</td><td class="num">R$6.488</td><td class="num" style="color:var(--green)">24,1%</td><td class="num pricing-highlight">$12.390</td><td class="num" style="color:var(--teal)">+23,4%</td></tr>
+        <tr><td><strong>300</strong></td><td class="num">R$83.712</td><td class="num">R$52.500</td><td class="num">R$8.650</td><td class="num">11,0%</td><td class="num pricing-highlight">$16.414</td><td class="num">R$57.066</td><td class="num">R$34.634</td><td class="num">R$6.488</td><td class="num">11,0%</td><td class="num pricing-highlight">$11.189</td><td class="num" style="color:var(--teal)">+32,8%</td></tr>
+        <tr><td><strong>750</strong></td><td class="num">R$155.905</td><td class="num">R$105.000</td><td class="num">R$10.380</td><td class="num">11,0%</td><td class="num pricing-highlight">$30.570</td><td class="num">R$89.435</td><td class="num">R$56.798</td><td class="num">R$8.650</td><td class="num">11,0%</td><td class="num pricing-highlight">$17.536</td><td class="num" style="color:var(--teal)">+43,3%</td></tr>
+        <tr><td><strong>1000</strong></td><td class="num">R$185.964</td><td class="num">R$125.000</td><td class="num">R$12.975</td><td class="num">11,0%</td><td class="num pricing-highlight">$36.464</td><td class="num">R$110.735</td><td class="num">R$71.078</td><td class="num">R$10.380</td><td class="num">11,0%</td><td class="num pricing-highlight">$21.713</td><td class="num" style="color:var(--teal)">+41,0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="charts-grid mb-20">
+    <div class="chart-card"><h3>Preço Export por kVA (USD)</h3><div class="chart-sub">VPI vs Residry</div><canvas id="chartPriceKva"></canvas></div>
+    <div class="chart-card"><h3>Custo Total por kVA (R$)</h3><div class="chart-sub">VPI vs Residry</div><canvas id="chartCostBreak"></canvas></div>
+  </div>
+  <div class="insight-box">
+    <h4>💰 Insights de Precificação</h4>
+    <p><strong>Residry = campeão de margem:</strong> Em 250kVA, margem de 24,1% vs 5,9% do VPI — custo MP 26% menor, preço idêntico.<br><br>
+    <strong>Paridade 200–250kVA:</strong> Mesmo preço USD. De 300kVA+, VPI comanda prêmio de 32–47% (valor da certificação UL).<br><br>
+    <strong>Base:</strong> R$5,10/USD, frete/comissão 0%, G&A 11,5%, custo financeiro 1,3%.</p>
+  </div>
+</div>
+</div>
+
+<!-- ════════ ABA 3: PROJEÇÕES ════════ -->
+<div class="tab-panel" id="panel-projections">
+<div class="container section-pad">
+  <div class="section-title">Parâmetros Ajustáveis</div>
+  <div class="section-heading">Variáveis do Modelo</div>
+  <div class="controls-grid">
+    <div class="control-card"><label>Preço CRT (USD)</label><input type="number" id="crt_price" value="16500" step="500"><div class="unit">baseline 2026</div></div>
+    <div class="control-card"><label>Preço VPI (USD)</label><input type="number" id="vpi_price" value="12300" step="500"><div class="unit">baseline 2026</div></div>
+    <div class="control-card"><label>Aumento %/ano</label><input type="number" id="price_growth" value="5" step="0.5"></div>
+    <div class="control-card"><label>Capacidade CRT</label><input type="number" id="crt_cap" value="60" step="5"><div class="unit">un/mês máx</div></div>
+    <div class="control-card"><label>Capacidade VPI</label><input type="number" id="vpi_cap" value="8" step="1"><div class="unit">un/mês máx</div></div>
+    <div class="control-card"><label>kVA CRT/un</label><input type="number" id="crt_kva" value="250" step="50"></div>
+    <div class="control-card"><label>kVA VPI/un</label><input type="number" id="vpi_kva" value="250" step="50"></div>
+    <div class="control-card"><label>Câmbio BRL/USD</label><input type="number" id="fx_rate" value="5.10" step="0.05"></div>
+  </div>
+  <div style="margin-top:14px">
+    <div class="section-title" style="margin-bottom:10px">Ramp-Up (pcs/mês → EUA)</div>
+    <div class="controls-grid">
+      <div class="control-card"><label>CRT 2026</label><input type="number" id="crt_26" value="10" step="1"></div>
+      <div class="control-card"><label>CRT 2027</label><input type="number" id="crt_27" value="20" step="1"></div>
+      <div class="control-card"><label>CRT 2028</label><input type="number" id="crt_28" value="50" step="5"></div>
+      <div class="control-card"><label>CRT 2029</label><input type="number" id="crt_29" value="60" step="5"></div>
+      <div class="control-card"><label>VPI 2026</label><input type="number" id="vpi_26" value="8" step="1"></div>
+      <div class="control-card"><label>VPI 2027</label><input type="number" id="vpi_27" value="10" step="1"></div>
+      <div class="control-card"><label>VPI 2028</label><input type="number" id="vpi_28" value="10" step="1"></div>
+      <div class="control-card"><label>VPI 2029</label><input type="number" id="vpi_29" value="15" step="1"></div>
+    </div>
+  </div>
+  <button class="btn-reset" onclick="resetDefaults()">↻ Restaurar Plano Original</button>
+  <div class="kpi-strip" id="kpiStrip"></div>
+  <div class="charts-grid mb-20">
+    <div class="chart-card full"><h3>Receita Total (USD)</h3><div class="chart-sub">CRT + VPI empilhados</div><canvas id="chartRevenue"></canvas></div>
+    <div class="chart-card"><h3>Volume de Unidades</h3><div class="chart-sub">Un/ano EUA</div><canvas id="chartUnits"></canvas></div>
+    <div class="chart-card"><h3>Mix de Receita %</h3><div class="chart-sub">CRT vs VPI</div><canvas id="chartMix"></canvas></div>
+    <div class="chart-card"><h3>Crescimento Ano a Ano</h3><div class="chart-sub">Variação % receita</div><canvas id="chartGrowth"></canvas></div>
+    <div class="chart-card"><h3>Utilização Capacidade</h3><div class="chart-sub">% da capacidade fabril</div><canvas id="chartCapacity"></canvas></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ano</th><th>Ticket CRT</th><th>Un CRT</th><th>Receita CRT</th><th>Ticket VPI</th><th>Un VPI</th><th>Receita VPI</th><th>Total USD</th><th>Total BRL</th><th>kVA</th><th>YoY</th></tr></thead>
+      <tbody id="projBody"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ════════ ABA 4: ANÁLISE ESPECIALISTA ════════ -->
+<div class="tab-panel" id="panel-specialist">
+<div class="container section-pad">
+
+  <div class="specialist-badge product">🔧 Especialista em Produto · Transformadores MT</div>
+  <div class="section-heading">Auditoria de Números & Parecer Técnico</div>
+
+  <!-- AUDIT KPIs -->
+  <div class="kpi-strip">
+    <div class="kpi-card red"><div class="kpi-label">Inconsistências</div><div class="kpi-value">3</div><div class="kpi-delta down">encontradas na conferência</div></div>
+    <div class="kpi-card coral"><div class="kpi-label">Alertas</div><div class="kpi-value">2</div><div class="kpi-delta">riscos operacionais</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Validações OK</div><div class="kpi-value">4</div><div class="kpi-delta up">números confirmados</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">Parecer Geral</div><div class="kpi-value">7/10</div><div class="kpi-delta">sólido, mas com ressalvas</div></div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="section-title" style="margin-top:12px">Conferência Cruzada de Dados</div>
+  <div class="section-heading" style="font-size:18px">Plano × XLSM × Histórico de Vendas</div>
+
+  <div class="check-grid">
+    <div class="check-item pass">
+      <h5>✅ Preço VPI 250kVA</h5>
+      <p>Plano: $12.300 vs XLSM: $12.390 → <strong>Δ = 0,7%</strong>. Valores compatíveis. O plano usa número arredondado, XLSM reflete formação exata.</p>
+    </div>
+    <div class="check-item fail">
+      <h5>❌ Preço CRT/Residry 250kVA</h5>
+      <p>Plano: <strong>$16.500</strong> vs XLSM: <strong>$12.390</strong> → <strong>Δ = +33,2%</strong>. Divergência significativa. Hipótese: o plano aplica fator 1,35× ($12.390 × 1,35 = $16.727) mencionado como "ajuste para mercado sem histórico". Precisa confirmação.</p>
+    </div>
+    <div class="check-item pass">
+      <h5>✅ PO Mar/2026 vs XLSM 200kVA</h5>
+      <p>Venda real: R$47.723/un vs XLSM VPI 200kVA: R$47.100 → <strong>Δ = +1,3%</strong>. Match quase perfeito. Preço praticado segue a formação.</p>
+    </div>
+    <div class="check-item pass">
+      <h5>✅ PO Jan/2026 vs XLSM 250kVA</h5>
+      <p>Venda real: R$66.906/un vs XLSM VPI 250kVA: R$63.189 → <strong>Δ = +5,9%</strong>. Preço praticado 5,9% acima da formação. Margem real ligeiramente superior ao calculado — saudável.</p>
+    </div>
+    <div class="check-item fail">
+      <h5>❌ Capacidade VPI vs Demanda Real</h5>
+      <p>Capacidade: 8 un/mês = <strong>96/ano</strong>. PO Jan/2026 sozinho: <strong>96 unidades</strong> = 100% da capacidade anual. PO Mar/2026 (+10 un) já extrapola para <strong>110%</strong>. A linha VPI está saturada só com GSP.</p>
+    </div>
+    <div class="check-item fail">
+      <h5>❌ CRT/Residry: 0% Utilização EUA</h5>
+      <p>Capacidade CRT: 60 un/mês = <strong>720/ano</strong>. Vendas CRT para EUA em 2026: <strong>0 unidades</strong>. A linha mais rentável (24,1% margem) está completamente ociosa no mercado-alvo.</p>
+    </div>
+    <div class="check-item pass">
+      <h5>✅ Crescimento Histórico</h5>
+      <p>2024→2025: +684% receita, +321% volume. Trajetória exponencial consistente. Os dados confirmam tração real, não apenas pipeline.</p>
+    </div>
+    <div class="check-item pass">
+      <h5>✅ Projeção 2026-2029 Ramp-Up</h5>
+      <p>O modelo de ramp-up (10→20→50→60 CRT/mês) é conservador e realista dado o modelo flywheel (piloto→AVL→contrato). Coerente com ciclo de venda industrial.</p>
+    </div>
+  </div>
+
+  <!-- SPECIALIST OPINION -->
+  <div style="margin-top:32px">
+    <div class="section-title">Parecer do Especialista</div>
+    <div class="section-heading" style="font-size:18px">Opinião Técnico-Comercial</div>
+  </div>
+
+  <div class="insight-box critical">
+    <h4>🔴 CRÍTICO — Divergência de Preço CRT no Plano</h4>
+    <p>O plano projeta o CRT/Residry a <strong>$16.500/un</strong>, mas a formação de preço real (XLSM) aponta <strong>$12.390/un</strong> para exportação. A diferença de 33% provavelmente vem do fator de ajuste 1,35× para mercado sem histórico, mencionado no documento original. Se esse fator não se sustentar na negociação real com clientes americanos (que fazem benchmark agressivo), <strong>a receita projetada de CRT pode estar superestimada em até 25%</strong>.<br><br>
+    <strong>Impacto no cenário:</strong> Se o CRT for vendido a $12.390 (preço XLSM) ao invés de $16.500, a receita 2029 cairia de $16,3M para ~$13,1M. Ainda robusto, mas diferente do apresentado.<br><br>
+    <strong>Recomendação:</strong> Validar com a diretoria se o fator 1,35× é sustentável competitivamente vs. WEG e players locais.</p>
+  </div>
+
+  <div class="insight-box critical">
+    <h4>🔴 CRÍTICO — Gargalo de Capacidade VPI</h4>
+    <p>A fábrica produz <strong>8 VPI/mês</strong>. O GSP sozinho já consome <strong>110% da capacidade anual</strong> apenas com os 2 primeiros POs de 2026. O plano pressupõe 8 VPI/mês para EUA em 2026, mas <strong>não sobra capacidade para outros clientes nem para mercado interno</strong>.<br><br>
+    Se novos clientes americanos surgirem (o plano prevê Oil & Gas, drives, data centers), não há como atender sem expansão de capacidade ou sem canibalizar a produção doméstica.<br><br>
+    <strong>Recomendação:</strong> Avaliar expansão da linha VPI para ≥15 un/mês ou migrar GSP agressivamente para Residry (que tem 60 un/mês e margem 4× maior).</p>
+  </div>
+
+  <div class="insight-box warn">
+    <h4>🟡 ATENÇÃO — VPI 250kVA a 5,9% de Margem</h4>
+    <p>O produto mais vendido (96 un no maior PO) opera com a <strong>menor margem do portfólio</strong>. Em comparação, o Residry 250kVA tem margem de 24,1% ao mesmo preço. Cada unidade VPI 250kVA deixa ~R$3.700 de margem bruta vs ~R$15.200 do Residry — <strong>diferença de R$11.500 por unidade</strong>.<br><br>
+    Em 96 unidades, isso representa <strong>R$1,1M de margem "perdida"</strong> por não ser Residry.<br><br>
+    <strong>Recomendação:</strong> Iniciar transição do mix GSP de VPI → Residry. O cliente paga o mesmo preço e a Tamura quadruplica a margem.</p>
+  </div>
+
+  <div class="insight-box">
+    <h4>🟢 POSITIVO — Tração Real Comprovada</h4>
+    <p>O histórico de vendas GSP não é pipeline especulativo — são <strong>POs reais, entregues e faturados</strong>. O crescimento de 684% (2024→2025) e os 106 un em apenas 2 meses de 2026 comprovam demanda genuína. O produto é validado pelo mercado.<br><br>
+    O modelo flywheel do plano (especificação→piloto→AVL→contrato) é coerente com a experiência industrial. O ramp-up CRT de 10→60 pcs/mês em 4 anos é <strong>conservador e atingível</strong> dada a capacidade fabril de 720 un/ano.</p>
+  </div>
+
+  <div class="insight-box">
+    <h4>🟢 POSITIVO — Arbitragem VPI/Residry é uma Alavanca Estratégica</h4>
+    <p>A descoberta de que VPI e Residry vendem ao mesmo preço export em 200–250kVA, mas com margens drasticamente diferentes, é uma <strong>alavanca de valor enorme e ainda não explorada</strong>. Se a Tamura conseguir posicionar o Residry como alternativa técnica equivalente (ou superior) ao VPI para o mercado americano, o upside de margem é significativo sem alterar o preço ao cliente.</p>
+  </div>
+
+  <!-- VERDICT -->
+  <div style="margin-top:24px;text-align:center">
+    <div class="verdict warn">PARECER: PLANO SÓLIDO COM RESSALVAS — Corrigir preço CRT e endereçar gargalo VPI antes de apresentar</div>
+  </div>
+
+</div>
+</div>
+
+<!-- ════════ ABA 5: ESTRATÉGIA ════════ -->
+<div class="tab-panel" id="panel-strategy">
+<div class="container section-pad">
+  <div class="section-title">Contexto Estratégico</div>
+  <div class="section-heading">Sumário Executivo</div>
+  <div class="exec-grid">
+    <div class="exec-card"><h3>Tese de Mercado</h3><p>Mercado MT dos EUA em expansão acelerada — reindustrialização, data centers, transição energética. Tamura foca em lotes pequenos (1–5 un) e alta complexidade, onde ABB, Schneider, Eaton perdem agilidade.</p></div>
+    <div class="exec-card"><h3>Cabeça de Ponte: Houston</h3><ul><li>Dominar cluster Houston / Gulf Coast</li><li>Entrar via especificação em EPCs e integradores</li><li>1–2 pilotos por conta (Trial Supplier)</li><li>Pipeline com KPIs, AVLs, cadência mensal GSP</li><li>Presença executiva local</li></ul></div>
+    <div class="exec-card"><h3>Flywheel Comercial</h3><p>Especificação → Piloto (6–12m) → AVL → Contrato-Quadro (12–24m) → Recorrente. Entrada conservadora 2026, escala agressiva 2027+ quando Residry salta de 20→50 pcs/mês.</p></div>
+    <div class="exec-card"><h3>Segmentos Prioritários</h3><ul><li><strong style="color:var(--gold)">#1</strong> Oil & Gas / Petroquímico</li><li><strong style="color:var(--teal)">#2</strong> Integradores de Drives</li><li><strong style="color:var(--coral)">#3</strong> Data Centers (seletivo)</li></ul></div>
+    <div class="exec-card"><h3>ROI & Investimento</h3><ul><li>OPEX anual: USD 190K–287K</li><li>Receita Ano 1: USD 3,16M (conservador)</li><li>ROI: ≈ 12× investimento</li><li>Meta 2029: USD 16,3M a 100% capacidade</li></ul></div>
+    <div class="exec-card"><h3>Concorrência</h3><ul><li><span style="color:var(--red)">Tier 1:</span> ABB, Schneider, Eaton, WEG</li><li><span style="color:var(--gold)">Tier 2:</span> Nicho (customização + multipulso)</li><li><span style="color:var(--green)">Tamura vence:</span> agilidade + lotes pequenos</li><li>⚠️ WEG: brasileira, estabelecida, pricing agressivo</li></ul></div>
+    <div class="exec-card"><h3>Certificações</h3><ul><li>IEEE / ANSI / UL — críticas para entrada</li><li>Expandir documentação "US ready"</li><li>Certificação por família de produto</li><li>Documentação impecável: inegociável</li></ul></div>
+    <div class="exec-card"><h3>Roadmap</h3><ul><li><strong>2026:</strong> Entrada — AVLs, pilotos, presença local</li><li><strong>2027:</strong> Escala — 2× CRT, contratos-quadro</li><li><strong>2028:</strong> Aceleração — 50 CRT/mês, Data Centers</li><li><strong>2029:</strong> Consolidação — $16,3M, expansão regional</li></ul></div>
+  </div>
+</div>
+</div>
+
+<footer class="footer">TAMURA BRASIL · PLANO EXECUTIVO DE VENDAS EUA 2026–2029 · CONFIDENCIAL</footer>
+
+<script>
+// ═══ THEME TOGGLE ═══
+function toggleTheme(){
+  const body=document.body;
+  const isDark=body.getAttribute('data-theme')==='dark';
+  body.setAttribute('data-theme',isDark?'light':'dark');
+  document.getElementById('themeIcon').textContent=isDark?'☀️':'🌙';
+  document.getElementById('themeLabel').textContent=isDark?'Claro':'Escuro';
+  rebuildAllCharts();
+}
+
+function getChartColor(){return getComputedStyle(document.body).getPropertyValue('--text').trim()}
+function getGridColor(){return getComputedStyle(document.body).getPropertyValue('--grid-line').trim()}
+
+// ═══ TABS ═══
+document.querySelectorAll('.tab').forEach(t=>{t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));t.classList.add('active');document.getElementById('panel-'+t.dataset.tab).classList.add('active')})});
+
+// ═══ CHART FACTORY ═══
+function cOpts(cb){
+  const tc=getChartColor(),gc=getGridColor();
+  return{responsive:true,maintainAspectRatio:true,plugins:{legend:{labels:{color:tc,font:{family:'Space Mono',size:10}}}},scales:{x:{ticks:{color:tc,font:{family:'Space Mono',size:10}},grid:{color:gc}},y:{ticks:{color:tc,font:{family:'Space Mono',size:10},callback:cb||undefined},grid:{color:gc}}}};
+}
+
+let allCharts={};
+function makeChart(id,type,data,options){
+  if(allCharts[id]){allCharts[id].destroy();delete allCharts[id]}
+  const el=document.getElementById(id);
+  if(el) allCharts[id]=new Chart(el,{type,data,options});
+}
+
+// ═══ STATIC CHARTS ═══
+function buildStaticCharts(){
+  makeChart('chartHistory','bar',{labels:['2024','2025','2026 Parcial'],datasets:[{label:'Receita (R$)',data:[919203,7200826,6900206],backgroundColor:['rgba(212,168,83,0.6)','rgba(212,168,83,0.8)','rgba(46,196,182,0.8)'],borderRadius:6}]},{...cOpts(v=>'R$'+(v/1e6).toFixed(1)+'M'),plugins:{legend:{labels:{color:getChartColor(),font:{family:'Space Mono',size:10}}},tooltip:{callbacks:{label:c=>'R$'+(c.parsed.y/1e6).toFixed(2)+'M'}}}});
+  makeChart('chartVolume','bar',{labels:['2024','2025','2026 Parcial'],datasets:[{label:'Unidades',data:[38,160,106],backgroundColor:['rgba(212,168,83,0.6)','rgba(212,168,83,0.8)','rgba(46,196,182,0.8)'],borderRadius:6}]},cOpts());
+  makeChart('chartTicket','line',{labels:['2024','2025','2026 Parcial'],datasets:[{label:'Ticket Médio (R$)',data:[24189,45009,65100],borderColor:'#d4a853',backgroundColor:'rgba(212,168,83,0.15)',fill:true,tension:.3,pointRadius:6,pointBackgroundColor:'#d4a853'}]},cOpts(v=>'R$'+(v/1e3).toFixed(0)+'K'));
+  makeChart('chartPriceKva','bar',{labels:['200 kVA','250 kVA','300 kVA','750 kVA','1000 kVA'],datasets:[{label:'VPI (USD)',data:[9235,12390,16414,30570,36464],backgroundColor:'rgba(212,168,83,0.8)',borderRadius:4},{label:'Residry (USD)',data:[9235,12390,11189,17536,21713],backgroundColor:'rgba(46,196,182,0.8)',borderRadius:4}]},cOpts(v=>'$'+(v/1e3).toFixed(0)+'K'));
+  makeChart('chartCostBreak','bar',{labels:['200','250','300','750','1000'],datasets:[{label:'Custo VPI (R$)',data:[38636,48936,61150,115380,137975],backgroundColor:'rgba(212,168,83,0.7)',borderRadius:4},{label:'Custo Residry (R$)',data:[33107,37486,41122,65448,81458],backgroundColor:'rgba(46,196,182,0.7)',borderRadius:4}]},{...cOpts(v=>'R$'+(v/1e3).toFixed(0)+'K'),scales:{...cOpts().scales,x:{...cOpts().scales.x,title:{display:true,text:'kVA',color:getChartColor()}}}});
+}
+
+// ═══ PROJECTIONS ═══
+const DEFAULTS={crt_price:16500,vpi_price:12300,price_growth:5,crt_cap:60,vpi_cap:8,crt_kva:250,vpi_kva:250,fx_rate:5.10,crt_26:10,crt_27:20,crt_28:50,crt_29:60,vpi_26:8,vpi_27:10,vpi_28:10,vpi_29:15};
+const gv=id=>parseFloat(document.getElementById(id).value)||0;
+const fmt=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:0});
+const fmtM=n=>'$'+(n/1e6).toFixed(2)+'M';
+const fmtB=n=>'R$'+(n/1e6).toFixed(2)+'M';
+
+function compute(){
+  const cB=gv('crt_price'),vB=gv('vpi_price'),pg=gv('price_growth')/100;
+  const cC=gv('crt_cap'),vC=gv('vpi_cap'),ck=gv('crt_kva'),vk=gv('vpi_kva'),fx=gv('fx_rate');
+  const cp=[gv('crt_26'),gv('crt_27'),gv('crt_28'),gv('crt_29')];
+  const vp=[gv('vpi_26'),gv('vpi_27'),gv('vpi_28'),gv('vpi_29')];
+  const d=[2026,2027,2028,2029].map((yr,i)=>{
+    const ct=cB*Math.pow(1+pg,i),vt=vB*Math.pow(1+pg,i);
+    const cu=cp[i]*12,vu=vp[i]*12;
+    const cr=ct*cu,vr=vt*vu,tot=cr+vr;
+    return{yr,ct,vt,cu,vu,cr,vr,tot,kva:cu*ck+vu*vk,ccap:+(cp[i]/cC*100).toFixed(0),vcap:+(vp[i]/vC*100).toFixed(0)};
+  });
+
+  document.getElementById('kpiStrip').innerHTML=`
+    <div class="kpi-card gold"><div class="kpi-label">Receita 2029</div><div class="kpi-value">${fmtM(d[3].tot)}</div><div class="kpi-delta up">↑${((d[3].tot/d[0].tot-1)*100).toFixed(0)}%</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Total 4 Anos</div><div class="kpi-value">${fmtM(d.reduce((s,x)=>s+x.tot,0))}</div></div>
+    <div class="kpi-card coral"><div class="kpi-label">Total BRL</div><div class="kpi-value">${fmtB(d.reduce((s,x)=>s+x.tot,0)*fx)}</div></div>
+    <div class="kpi-card gold"><div class="kpi-label">kVA 2029</div><div class="kpi-value">${d[3].kva.toLocaleString()}</div></div>
+    <div class="kpi-card teal"><div class="kpi-label">Cap CRT 2029</div><div class="kpi-value">${d[3].ccap}%</div></div>
+    <div class="kpi-card coral"><div class="kpi-label">Cap VPI 2029</div><div class="kpi-value">${d[3].vcap}%</div></div>`;
+
+  let tb='';
+  d.forEach((r,i)=>{
+    const yoy=i===0?'—':((r.tot/d[i-1].tot-1)*100).toFixed(1)+'%';
+    tb+=`<tr${i===3?' class="highlight-row"':''}><td><strong>${r.yr}</strong></td><td class="num">${fmt(r.ct)}</td><td class="num">${r.cu}</td><td class="num">${fmtM(r.cr)}</td><td class="num">${fmt(r.vt)}</td><td class="num">${r.vu}</td><td class="num">${fmtM(r.vr)}</td><td class="num" style="color:var(--gold);font-weight:700">${fmtM(r.tot)}</td><td class="num">${fmtB(r.tot*fx)}</td><td class="num">${r.kva.toLocaleString()}</td><td class="num" style="color:${i>0?'var(--green)':'var(--text-dim)'}">${yoy}</td></tr>`;
+  });
+  document.getElementById('projBody').innerHTML=tb;
+
+  const lb=d.map(x=>String(x.yr));
+  const sO={...cOpts(v=>fmtM(v)),scales:{...cOpts().scales,x:{...cOpts().scales.x,stacked:true},y:{...cOpts().scales.y,stacked:true,ticks:{...cOpts().scales.y.ticks,callback:v=>fmtM(v)}}}};
+  makeChart('chartRevenue','bar',{labels:lb,datasets:[{label:'CRT (Residry)',data:d.map(x=>x.cr),backgroundColor:'rgba(212,168,83,0.8)',borderRadius:4},{label:'VPI',data:d.map(x=>x.vr),backgroundColor:'rgba(46,196,182,0.8)',borderRadius:4}]},sO);
+  makeChart('chartUnits','bar',{labels:lb,datasets:[{label:'CRT',data:d.map(x=>x.cu),backgroundColor:'rgba(212,168,83,0.7)',borderRadius:4},{label:'VPI',data:d.map(x=>x.vu),backgroundColor:'rgba(46,196,182,0.7)',borderRadius:4}]},cOpts());
+  makeChart('chartMix','bar',{labels:lb,datasets:[{label:'CRT%',data:d.map(x=>x.tot>0?x.cr/x.tot*100:0),backgroundColor:'rgba(212,168,83,0.7)',borderRadius:4},{label:'VPI%',data:d.map(x=>x.tot>0?x.vr/x.tot*100:0),backgroundColor:'rgba(46,196,182,0.7)',borderRadius:4}]},{...cOpts(v=>v+'%'),scales:{...cOpts().scales,x:{...cOpts().scales.x,stacked:true},y:{...cOpts().scales.y,stacked:true,max:100,ticks:{callback:v=>v+'%',color:getChartColor(),font:{family:'Space Mono',size:10}}}}});
+  const gr=d.map((x,i)=>i===0?0:(x.tot/d[i-1].tot-1)*100);
+  makeChart('chartGrowth','line',{labels:lb,datasets:[{label:'Var YoY%',data:gr,borderColor:'#e07a5f',backgroundColor:'rgba(224,122,95,0.15)',fill:true,tension:.3,pointRadius:6,pointBackgroundColor:'#e07a5f'}]},cOpts(v=>v.toFixed(0)+'%'));
+  makeChart('chartCapacity','bar',{labels:lb,datasets:[{label:'CRT%',data:d.map(x=>x.ccap),backgroundColor:'rgba(212,168,83,0.6)',borderRadius:4},{label:'VPI%',data:d.map(x=>x.vcap),backgroundColor:'rgba(46,196,182,0.6)',borderRadius:4}]},{...cOpts(v=>v+'%'),scales:{...cOpts().scales,y:{...cOpts().scales.y,max:200,ticks:{callback:v=>v+'%',color:getChartColor(),font:{family:'Space Mono',size:10}}}}});
+}
+
+function rebuildAllCharts(){buildStaticCharts();compute()}
+function resetDefaults(){Object.entries(DEFAULTS).forEach(([k,v])=>{document.getElementById(k).value=v});compute()}
+document.querySelectorAll('#panel-projections input').forEach(inp=>inp.addEventListener('input',compute));
+
+// ═══ INIT ═══
+buildStaticCharts();
+compute();
+</script>
+</body>
+</html>
